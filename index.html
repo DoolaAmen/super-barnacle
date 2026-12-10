@@ -1,57 +1,107 @@
 <!DOCTYPE html>
-<html lang="zh‑CN">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF‑8">
-    <meta name="viewport" content="width=device‑width, initial‑scale=1.0">
-    <title>我的个人主页</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border‑box;
-        }
-        body {
-            font‑family: "Microsoft Yahei", sans‑serif;
-            background‑color: #181926;
-            color: #eee;
-            padding: 40px 20px;
-        }
-        .container {
-            max‑width: 700px;
-            margin: 0 auto;
-        }
-        h1 {
-            font‑size: 42px;
-            color: #72ccff;
-            margin‑bottom:12px;
-        }
-        .desc {
-            font‑size:18px;
-            color:#bbbbbb;
-            margin‑bottom:30px;
-        }
-        .card {
-            background:#24273a;
-            padding:24px;
-            border‑radius:12px;
-            margin‑bottom:16px;
-        }
-        .card h2{
-            color:#8bd5ff;
-            margin‑bottom:10px;
-        }
-        a{
-            color:#4fc3f7;
-            text‑decoration:none;
-        }
-        a:hover{
-            text‑decoration:underline;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的个人主页</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        background-color: #181926;
+        color: #eee;
+        padding: 40px 20px;
+    }
+    .container {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    h1 {
+        font-size: 42px;
+        color: #72ccff;
+        margin-bottom: 12px;
+    }
+    .desc {
+        font-size: 18px;
+        color: #bbbbbb;
+        margin-bottom: 30px;
+    }
+    .card {
+        background: #24273a;
+        padding: 24px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+    }
+    .card h2 {
+        color: #8bd5ff;
+        margin-bottom: 10px;
+        font-size: 22px;
+    }
+    a {
+        color: #4fc3f7;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* ===== 视频区块：自适应 16:9 ===== */
+    .video-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #12131f;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .video-box video,
+    .video-box iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        object-fit: contain;
+        background: #000;
+    }
+    /* 视频还没放进来时的提示层，点播放后自动隐藏 */
+    .video-tip {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #1b1e33, #262a44);
+        color: #9aa4c7;
+        font-size: 14px;
+        line-height: 1.7;
+        transition: opacity .3s;
+    }
+    .video-tip strong {
+        color: #72ccff;
+        font-size: 16px;
+    }
+    .video-tip.hide {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .video-note {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #7d87a8;
+    }
+</style>
 </head>
 <body>
 <div class="container">
-    <h1>你好👋，我是Doolaamen</h1>
+    <h1>你好👋，我是 Doolaamen</h1>
     <p class="desc">这里是我的个人网站 | 学习编程、写一些小项目</p>
 
     <div class="card">
@@ -65,10 +115,35 @@
         <p>🔹 <a href="#">更多项目开发中</a></p>
     </div>
 
+    <!-- ===== 视频区：方式一，本地视频文件 ===== -->
+    <div class="card">
+        <h2>视频</h2>
+        <div class="video-box">
+            <video id="myVideo" controls playsinline preload="metadata">
+                <source src="assets/my-video.mp4" type="video/mp4">
+                你的浏览器不支持视频播放
+            </video>
+            <div class="video-tip" id="videoTip">
+                <strong>视频位已就绪</strong>
+                <span>把你的视频放到 assets/my-video.mp4，刷新就能播放</span>
+                <span>也可以换成 B 站的嵌入代码（见源码注释）</span>
+            </div>
+        </div>
+        <p class="video-note">支持 MP4（H.264 编码最通用），建议小于 50MB。</p>
+    </div>
+
     <div class="card">
         <h2>联系我</h2>
         <p>邮箱：3479136847@qq.com</p>
     </div>
 </div>
+
+<script>
+    var video = document.getElementById('myVideo');
+    var tip = document.getElementById('videoTip');
+    // 视频能正常加载就淡出提示层
+    video.addEventListener('loadeddata', function () { tip.classList.add('hide'); });
+    video.addEventListener('play', function () { tip.classList.add('hide'); });
+</script>
 </body>
 </html>
